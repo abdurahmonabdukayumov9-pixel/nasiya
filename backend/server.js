@@ -224,5 +224,5 @@ app.get("/api/report", h(async (req, res) => {
 
 // ================= MongoDB ga ulanish =================
 mongoose.connect(process.env.MONGO_URI || "mongodb://127.0.0.1:27017/debt", { serverSelectionTimeoutMS: 5000 })
-  .then(() => app.listen(3000, () => console.log("Server: http://localhost:3000")))
+  .then(() => app.listen(process.env.PORT || 3000, () => console.log("Server ishga tushdi")))
   .catch((e) => { console.error("MongoDB ulanmadi:", e.message, "\nYechim: `docker compose up -d` (README ga qarang) yoki MONGO_URI ni yozing."); process.exit(1); });
